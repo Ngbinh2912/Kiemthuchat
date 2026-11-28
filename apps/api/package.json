@@ -19,6 +19,12 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:canvas": "jest test/canvas-workspace-unit --coverage --collectCoverageFrom=src/flow/flow.service.ts --collectCoverageFrom=src/flow/flow.controller.ts --collectCoverageFrom=src/flow/flow-version.service.ts --collectCoverageFrom=src/flow/flow-audit.service.ts --collectCoverageFrom=src/canvas/canvas.gateway.ts",
+    "test:p1": "jest test/canvas-workspace-unit/part1-crud",
+    "test:p2": "jest test/canvas-workspace-unit/part2-sharing",
+    "test:p3": "jest test/canvas-workspace-unit/part3-version",
+    "test:p4": "jest test/canvas-workspace-unit/part4-audit",
+    "test:p5": "jest test/canvas-workspace-unit/part5-collaboration",
     "postinstall": "prisma generate --schema=./prisma/schema.prisma",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
@@ -87,9 +93,13 @@
       "json",
       "ts"
     ],
-    "rootDir": "src",
+    "rootDir": ".",
+    "roots": [
+      "<rootDir>/src",
+      "<rootDir>/test"
+    ],
     "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/$1"
+      "^@/(.*)$": "<rootDir>/src/$1"
     },
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
@@ -98,7 +108,7 @@
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],
-    "coverageDirectory": "../coverage",
+    "coverageDirectory": "./coverage",
     "testEnvironment": "node"
   },
   "prisma": {
